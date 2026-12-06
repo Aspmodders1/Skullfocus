@@ -21,6 +21,10 @@ jobs:
           ROOT="$(find project -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -f "$ROOT/settings.gradle.kts"
           cp -a "$ROOT"/. .
+      - name: Inspect authentication source
+        run: |
+          find app/src -type f \\( -name '*Auth*' -o -name '*Login*' -o -name '*Register*' \\) -print
+          grep -RniE 'createUserWithEmailAndPassword|signInWithEmailAndPassword|showLogin|isLogin|register|login' app/src --include='*.kt' | head -n 240 || true
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
