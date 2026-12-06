@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'cyberfocus-guild-cloud-build.zip'
+      - 'patches/**'
       - '.github/workflows/build-apk-from-zip.yml'
 permissions:
   contents: read
@@ -25,6 +26,8 @@ jobs:
           test -n "$ROOT"
           cp -a "$ROOT"/. .
           test -f settings.gradle.kts -o -f settings.gradle
+      - name: Apply Firebase email/password registration and login fix
+        run: python3 patches/AuthScreen.kt
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
